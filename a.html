@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        if (localStorage.getItem('isAuth') !== 'true') { window.location.replace('auth.html'); }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก - WAYUSHOP</title>
+    <link rel="stylesheet" href="b.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS สำหรับแถบติดต่อด้านล่างที่ให้ค้างตลอดเวลา */
+        .contact-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .contact-item:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .contact-item span { display: none; } /* ในมือถือจะเหลือแค่ไอคอน/อิโมจิ */
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container flex-between">
+            <span>👤 ผู้ใช้: <strong id="display-user">...</strong> | 💰 เครดิต: <strong id="main-credit" style="color: #ffeb3b;">0.00</strong> ฿</span>
+            <a href="javascript:void(0)" onclick="logout()" style="color: #f87171; text-decoration: none;">ออกจากระบบ 🚪</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container flex-between">
+            <div class="logo">WAYU<span>SHOP</span></div>
+            <ul class="nav-links">
+                <li><a href="a.html" class="active">หน้าแรก</a></li>
+                <li><a href="topup.html">เติมเงิน</a></li>
+                <li><a href="history.html" style="color: #2563eb; font-weight: bold;">📜 ประวัติการซื้อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hero">
+            <h1>ศูนย์รวมไอดีเกมยอดฮิต</h1>
+            <p>ราคาถูก ปลอดภัย ได้รับไอดีทันที</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="p-card">
+                <div class="p-img"><img src="PNG/ROBLOX.jpg" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="p-info">
+                    <h3>ไอดี Roblox</h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">ไก่ตันติด Robux เริ่มต้น 50.-</p>
+                    <button class="btn-buy" onclick="window.location.href='roblox.html'">เลือกดูสินค้า</button>
+                </div>
+            </div>
+
+            <div class="p-card">
+                <div class="p-img"><img src="PNG/ROV.jpg" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="p-info">
+                    <h3>ไอดี RoV</h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">สกินอนิเมะ / ไอดีไก่ตัวครบ</p>
+                    <button class="btn-buy" onclick="window.location.href='rov.html'">เลือกดูสินค้า</button>
+                </div>
+            </div>
+
+            <div class="p-card">
+                <div class="p-img"><img src="PNG/MLBB.jpg" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="p-info">
+                    <h3>ไอดี MLBB</h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">สกินหายาก / ตัวละครครบ</p>
+                    <button class="btn-buy" onclick="window.location.href='mlbb.html'">เลือกดูสินค้า</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="contact-footer">
+        <div style="font-weight: 500; color: #1e293b; margin-right: 5px;">📞 ติดต่อเรา:</div>
+        
+        <a href="https://www.facebook.com/wayuphat.samersamai/" target="_blank" class="contact-item" style="color: #1877f2;">
+            <span>🔵 Facebook</span>
+        </a>
+
+        <a href="mailto:wayuphat231@gmail.com" 
+   class="contact-item" 
+   style="color: #ea4335;">
+   <span>📧 wayuphat231@gmail.com</span>
+</a>
+
+        <a href="tel:0634750856" class="contact-item" style="color: #34a853;">
+            <span>📞 063-475-0856</span>
+        </a>
+    </div>
+
+    <div style="height: 80px;"></div>
+
+    <script>
+        function updateDisplay() {
+            const user = localStorage.getItem('sessionUser');
+            if (user) {
+                const data = JSON.parse(localStorage.getItem('user_' + user)) || { credits: 0 };
+                document.getElementById('display-user').innerText = user;
+                document.getElementById('main-credit').innerText = parseFloat(data.credits || 0).toFixed(2);
+            }
+        }
+        updateDisplay();
+        function logout() { 
+            localStorage.setItem('isAuth', 'false'); 
+            localStorage.removeItem('sessionUser');
+            window.location.href = 'auth.html'; 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เติมเงิน - GAMESTORE</title>
+    <link rel="stylesheet" href="b.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container flex-between">
+            <span>👤 ผู้ใช้: <strong id="display-user">...</strong> | 💰 เครดิต: <strong id="topup-credit" style="color: #ffeb3b;">0.00</strong> ฿</span>
+            <a href="a.html" style="color: white; text-decoration: none;">🏠 กลับหน้าหลัก</a>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 50px;">
+        <div class="p-card" style="max-width: 500px; margin: 0 auto; padding: 30px;">
+            <h2 style="text-align: center; margin-bottom: 20px;">💰 เติมเงินด้วยสลิป</h2>
+            <p style="text-align: center; color: #666;">สแกน QR Code เพื่อโอนเงิน</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="PNG/QR.jpg" alt="PromptPay QR Code" style="width: 250px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            </div>
+
+            <div style="border: 2px dashed #ddd; padding: 20px; border-radius: 10px; text-align: center;">
+                <p style="font-size: 0.9rem; color: #888; margin-bottom: 10px;">แนบรูปสลิปการโอนเงิน (JPG/PNG)</p>
+                <input type="file" id="slipInput" style="margin-bottom: 20px;">
+                <button class="btn-buy" style="width: 100%;" onclick="checkSlip()">ตรวจสอบสลิปและเติมเครดิต</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="a.html" style="text-decoration: none; color: #666; font-size: 0.9rem;">← กลับไปหน้าหลัก</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // 1. ฟังก์ชันแสดงข้อมูลผู้ใช้และยอดเงิน
+    function updateDisplay() {
+        const user = localStorage.getItem('sessionUser');
+        if (user) {
+            const data = JSON.parse(localStorage.getItem('user_' + user)) || { credits: 0 };
+            document.getElementById('display-user').innerText = user;
+            document.getElementById('topup-credit').innerText = parseFloat(data.credits || 0).toFixed(2);
+        }
+    }
+
+    // 2. ฟังก์ชันเชื่อมต่อ API เพื่อตรวจสอบสลิปจริง
+    async function checkSlip() {
+        const slipInput = document.getElementById('slipInput');
+        const file = slipInput.files[0];
+        const btn = document.querySelector('.btn-buy');
+        
+        if (!file) {
+            alert('กรุณาเลือกไฟล์สลิปก่อนครับ!');
+            return;
+        }
+
+        // แสดงสถานะกำลังโหลด
+        btn.innerText = 'กำลังตรวจสอบสลิป...';
+        btn.disabled = true;
+
+        const formData = new FormData();
+        formData.append('slip', file);
+
+        try {
+            // ส่งข้อมูลไปที่ไฟล์ PHP เพื่อติดต่อกับ EasySlip API
+            const response = await fetch('check_slip.php', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+
+            // ตรวจสอบสถานะจาก EasySlip (200 คือสลิปถูกต้อง)
+            if (result.status === 200) {
+                const amount = result.data.amount.amount; // ยอดเงินจริงจากสลิป
+                
+                // อัปเดตเครดิตในระบบ LocalStorage
+                const user = localStorage.getItem('sessionUser');
+                let userData = JSON.parse(localStorage.getItem('user_' + user));
+                
+                // คำนวณยอดเงินใหม่
+                userData.credits = (parseFloat(userData.credits || 0) + parseFloat(amount)).toFixed(2);
+                localStorage.setItem('user_' + user, JSON.stringify(userData));
+
+                alert('✅ เติมเงินสำเร็จ! ยอดเงินจำนวน ' + amount + ' บาท ถูกเพิ่มเข้าบัญชีแล้ว');
+                updateDisplay(); // อัปเดตยอดเงินบนหน้าจอทันที
+            } else {
+                alert('❌ ตรวจสอบไม่สำเร็จ: ' + (result.message || 'สลิปไม่ถูกต้องหรือถูกใช้ไปแล้ว'));
+            }
+        } catch (error) {
+            alert('⚠️ เกิดข้อผิดพลาดในการเชื่อมต่อระบบตรวจสอบสลิป');
+            console.error(error);
+        } finally {
+            // คืนค่าปุ่มกลับมาปกติ
+            btn.innerText = 'ตรวจสอบสลิปและเติมเครดิต';
+            btn.disabled = false;
+            slipInput.value = ''; // ล้างช่องเลือกไฟล์
+        }
+    }
+
+    // เรียกใช้งานฟังก์ชันเมื่อโหลดหน้า
+    updateDisplay();
+    </script>
+</body>
+</html>

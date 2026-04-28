@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Store - GAMESTORE</title>
+    <link rel="stylesheet" href="b.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container flex-between">
+            <span>👤 ผู้ใช้: <strong id="user-name">...</strong> | 💰 เครดิต: <strong id="user-credits" style="color: #ffeb3b;">0.00</strong> ฿</span>
+            <a href="a.html" style="color: white; text-decoration: none;">🏠 กลับหน้าหลัก</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align: center; margin: 30px 0;">🎮 ไอดีเกม Roblox</h2>
+        <div class="product-grid">
+            <div class="p-card">
+                <div class="p-img"><img src="PNG/ROBLOX.jpg" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="p-info">
+                    <h3>ไอดีไก่ติด Robux 1000</h3>
+                    <p class="p-price">0 ฿</p>
+                    <button class="btn-buy" onclick="buy('Roblox 1000', 0)">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+            <div class="p-card">
+                <div class="p-img"><img src="PNG/ROBLOX.jpg" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="p-info">
+                    <h3>ไอดีไก่ติด Robux 500</h3>
+                    <p class="p-price">0 ฿</p>
+                    <button class="btn-buy" onclick="buy('Roblox 500', 0)">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+            <div class="p-card">
+                <div class="p-img"><img src="PNG/ROBLOX.jpg" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="p-info">
+                    <h3>ไอดีไก่ติด Robux 250</h3>
+                    <p class="p-price">0 ฿</p>
+                    <button class="btn-buy" onclick="buy('Roblox 250', 0)">สั่งซื้อสินค้า</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-card" style="margin-top: 50px; padding: 20px;">
+            <h3>📜 ประวัติการซื้อล่าสุด (หน้านี้)</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                        <th style="padding: 10px;">สินค้า</th>
+                        <th>รหัสที่ได้รับ</th>
+                        <th>ราคา</th>
+                    </tr>
+                </thead>
+                <tbody id="mini-history"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+    const user = localStorage.getItem('sessionUser');
+
+    // แก้ไขชื่อคีย์ให้ตรงกับชื่อที่ส่งจากปุ่ม buy('...', ...) เพื่อให้ส่งรหัสสำเร็จ
+    const stockData = {
+        "Roblox 1000": "ID: robloxPRO01 | Pass: 123456",
+        "Roblox 500": "ID: RobloxML | Pass: ML7890",
+        "Roblox 250": "User: RobloxKing | Pass: RBX1000",
+    };
+
+    function update() {
+        const data = JSON.parse(localStorage.getItem('user_' + user));
+        if(data) {
+            document.getElementById('user-name').innerText = user;
+            document.getElementById('user-credits').innerText = parseFloat(data.credits || 0).toLocaleString(undefined, {minimumFractionDigits: 2});
+        }
+        
+        // แสดงประวัติท้ายหน้า 5 รายการล่าสุด
+        const history = JSON.parse(localStorage.getItem('history_' + user)) || [];
+        document.getElementById('mini-history').innerHTML = history.slice(0, 5).map(h => `
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;">${h.item}</td>
+                <td><code style="background:#f1f5f9; padding:4px 8px; border-radius:4px; color:#1e40af; font-weight:bold;">${h.code}</code></td>
+                <td>${h.price} ฿</td>
+            </tr>
+        `).join('');
+    }
+
+    function buy(itemName, price) {
+        let userData = JSON.parse(localStorage.getItem('user_' + user));
+
+        if (userData.credits >= price) {
+            userData.credits -= price;
+            localStorage.setItem('user_' + user, JSON.stringify(userData));
+
+            // ดึงรหัสตามชื่อสินค้าที่ส่งมา
+            const productKey = stockData[itemName] || "ติดต่อแอดมิน (สินค้าหมด)";
+
+            let history = JSON.parse(localStorage.getItem('history_' + user)) || [];
+            history.unshift({
+                date: new Date().toLocaleString('th-TH'),
+                item: itemName,
+                price: price.toFixed(2),
+                code: productKey 
+            });
+            localStorage.setItem('history_' + user, JSON.stringify(history));
+
+            alert('✅ ซื้อสำเร็จ! รหัสของคุณคือ: ' + productKey);
+            update(); // อัปเดตตารางและเครดิตทันที
+        } else {
+            alert('ยอดเงินไม่เพียงพอ');
+        }
+    }
+
+    update();
+    </script>
+</body>
+</html>

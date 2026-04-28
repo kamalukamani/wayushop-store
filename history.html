@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการซื้อ - GAMESTORE</title>
+    <link rel="stylesheet" href="b.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container flex-between">
+            <span>👤 ผู้ใช้: <strong id="display-user">...</strong> | 💰 เครดิต: <strong id="history-credit" style="color: #ffeb3b;">0.00</strong> ฿</span>
+            <a href="a.html" style="color: white; text-decoration: none;">🏠 กลับหน้าหลัก</a>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 30px;">
+        <h2 style="text-align: center; margin-bottom: 25px;">📜 ประวัติการสั่งซื้อของคุณ</h2>
+        
+        <div class="p-card" style="padding: 20px; overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #eee; text-align: left; background-color: #f9fafb;">
+                        <th style="padding: 15px;">วันที่/เวลา</th>
+                        <th>สินค้า</th>
+                        <th>ราคา</th>
+                        <th style="color: #2563eb;">ไอดี / รหัสที่ได้รับ</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    </tbody>
+            </table>
+
+            <div id="no-history" style="display: none; text-align: center; padding: 40px; color: #888;">
+                คุณยังไม่มีประวัติการซื้อสินค้า
+            </div>
+
+            <div id="pagination-controls" style="display: flex; justify-content: center; margin-top: 25px; gap: 8px;">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const rowsPerPage = 10; // จำกัดแสดงผล 10 รายการต่อหน้า
+
+        function loadHistory() {
+            const user = localStorage.getItem('sessionUser');
+            if (!user) return;
+
+            // ดึงข้อมูลผู้ใช้และเครดิตมาแสดง
+            const userData = JSON.parse(localStorage.getItem('user_' + user)) || { credits: 0 };
+            document.getElementById('display-user').innerText = user;
+            document.getElementById('history-credit').innerText = parseFloat(userData.credits).toFixed(2);
+
+            // ดึงประวัติทั้งหมดจาก LocalStorage
+            const allHistory = JSON.parse(localStorage.getItem('history_' + user)) || [];
+            const tableBody = document.getElementById('history-table-body');
+            const noHistoryDiv = document.getElementById('no-history');
+            const paginationDiv = document.getElementById('pagination-controls');
+
+            if (allHistory.length === 0) {
+                noHistoryDiv.style.display = 'block';
+                tableBody.innerHTML = '';
+                paginationDiv.innerHTML = '';
+                return;
+            } else {
+                noHistoryDiv.style.display = 'none';
+            }
+
+            // คำนวณ Index สำหรับตัดข้อมูลมาแสดงเฉพาะหน้าปัจจุบัน
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const paginatedItems = allHistory.slice(startIndex, endIndex);
+
+            // แสดงรายการในตาราง
+            tableBody.innerHTML = paginatedItems.map(item => `
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px; font-size: 0.9rem; color: #666;">${item.date}</td>
+                    <td style="font-weight: 500;">${item.item}</td>
+                    <td>${item.price} ฿</td>
+                    <td>
+                        <div style="background: #eff6ff; padding: 8px 12px; border-radius: 6px; color: #1e40af; font-family: monospace; font-weight: bold; border: 1px solid #bfdbfe; display: inline-block;">
+                            ${item.code}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            // สร้างปุ่มเลขหน้า
+            renderPagination(allHistory.length);
+        }
+
+        function renderPagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / rowsPerPage);
+            const container = document.getElementById('pagination-controls');
+            let html = '';
+
+            for (let i = 1; i <= totalPages; i++) {
+                // เน้นสีปุ่มหน้าปัจจุบัน
+                const activeStyle = (i === currentPage) 
+                    ? 'background: #2563eb; color: white; border-color: #2563eb;' 
+                    : 'background: white; color: #333; border: 1px solid #ddd;';
+                
+                html += `
+                    <button onclick="changePage(${i})" 
+                            style="padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: 0.2s; font-family: 'Kanit'; font-weight: 500; ${activeStyle}">
+                        ${i}
+                    </button>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            loadHistory();
+            window.scrollTo({ top: 0, behavior: 'smooth' }); // เลื่อนขึ้นบนเมื่อเปลี่ยนหน้า
+        }
+
+        // เริ่มทำงานครั้งแรกเมื่อโหลดหน้า
+        loadHistory();
+    </script>
+</body>
+</html>

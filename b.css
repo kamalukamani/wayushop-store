@@ -67,3 +67,58 @@ body { background-color: #f1f5f9; color: #1e293b; line-height: 1.6; }
     .contact-item span { display: none; } /* ซ่อนข้อความในมือถือ */
     .contact-footer { gap: 20px; }
 }
+/* ส่วนพื้นหลังของ Footer */
+.contact-footer {
+    background: #ffffff;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+    margin-top: 50px;
+}
+
+.contact-footer h4 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* ตัวควบคุมการเลื่อน */
+.contact-scroll-wrapper {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto; /* เปิดให้เลื่อนแนวนอน */
+    padding: 10px 5px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* ให้เลื่อนลื่นๆ ใน iPhone */
+}
+
+/* ซ่อน Scrollbar สำหรับความสวยงาม (เลือกได้) */
+.contact-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+/* สไตล์ของปุ่มติดต่อแต่ละอัน */
+.contact-item {
+    flex: 0 0 auto; /* ป้องกันไม่ให้ปุ่มโดนบีบขนาด */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.contact-item img {
+    width: 24px;
+    height: 24px;
+}
+
+.contact-item:hover {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}

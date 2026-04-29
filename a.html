@@ -11,22 +11,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS สำหรับแถบติดต่อด้านล่างที่ให้ค้างตลอดเวลา */
+        /* --- ส่วนติดต่อเราด้านล่างแบบเลื่อนได้ --- */
         .contact-footer {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(10px);
             border-top: 1px solid #e2e8f0;
-            padding: 12px 0;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
             z-index: 1000;
+        }
+
+        /* Wrapper สำหรับควบคุมการเลื่อน */
+        .contact-scroll-container {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 20px;
+            overflow-x: auto; /* เปิดการเลื่อนแนวนอน */
+            white-space: nowrap;
+            padding: 0 15px;
+            gap: 15px;
+            -webkit-overflow-scrolling: touch; /* ให้เลื่อนลื่นบน iOS */
+        }
+
+        /* ซ่อนแถบ Scrollbar เพื่อความสวยงาม */
+        .contact-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #1e293b;
+            flex-shrink: 0; /* ป้องกันข้อความโดนบีบ */
         }
 
         .contact-item {
@@ -36,19 +54,25 @@
             text-decoration: none;
             font-family: 'Kanit', sans-serif;
             font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 50px; /* ทรงมนสวยงาม */
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
             transition: 0.3s;
-            padding: 5px 12px;
-            border-radius: 8px;
+            flex-shrink: 0; /* สำคัญ: ป้องกันปุ่มหดตัวเมื่อพื้นที่ไม่พอ */
         }
 
         .contact-item:hover {
-            background: #f1f5f9;
             transform: translateY(-2px);
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
-        /* ปรับปรุง CSS สำหรับมือถือ */
+        /* ปรับปรุง Responsive */
         @media (max-width: 600px) {
-            .contact-item span { display: none; } /* ซ่อนตัวหนังสือ เหลือแค่อิโมจิบนมือถือ */
+            .contact-label { font-size: 0.85rem; }
+            .contact-item { padding: 6px 12px; font-size: 0.8rem; }
+            
             .top-bar .container { font-size: 0.8rem; flex-direction: column; gap: 5px; text-align: center; }
             .navbar .container { flex-direction: column; gap: 10px; }
             .nav-links { gap: 10px; font-size: 0.85rem; }
@@ -60,7 +84,7 @@
     <div class="top-bar">
         <div class="container flex-between">
             <span>👤 ผู้ใช้: <strong id="display-user">...</strong> | 💰 เครดิต: <strong id="main-credit" style="color: #ffeb3b;">0.00</strong> ฿</span>
-            <a href="javascript:void(0)" onclick="logout()" style="color: #f87171; text-decoration: none;">ออกจากระบบ 🚪</a>
+            <a href="javascript:void(0)" onclick="logout()" style="color: #f87171; text-decoration: none; font-weight: 500;">ออกจากระบบ 🚪</a>
         </div>
     </div>
 
@@ -112,22 +136,32 @@
     </main>
 
     <div class="contact-footer">
-        <div style="font-weight: 500; color: #1e293b; margin-right: 5px;">📞 ติดต่อเรา:</div>
-        
-        <a href="https://www.facebook.com/wayuphat.samersamai/" target="_blank" class="contact-item" style="color: #1877f2;">
-            <span>🔵 Facebook</span>
-        </a>
+        <div class="contact-scroll-container">
+            <div class="contact-label">📞 ติดต่อเรา:</div>
+            
+            <a href="https://www.facebook.com/wayuphat.samersamai/" target="_blank" class="contact-item" style="border-left: 3px solid #1877f2;">
+                <span style="color: #1877f2;">🔵 Facebook</span>
+            </a>
 
-        <a href="mailto:wayuphat231@gmail.com" class="contact-item" style="color: #ea4335;">
-            <span>📧 wayuphat231@gmail.com</span>
-        </a>
+            <a href="https://m.me/wayuphat.samersamai" target="_blank" class="contact-item" style="border-left: 3px solid #0084ff;">
+                <span style="color: #0084ff;">💬 Messenger</span>
+            </a>
 
-        <a href="tel:0634750856" class="contact-item" style="color: #34a853;">
-            <span>📞 063-475-0856</span>
-        </a>
+            <a href="mailto:wayuphat231@gmail.com" class="contact-item" style="border-left: 3px solid #ea4335;">
+                <span style="color: #ea4335;">📧 Gmail:wayuphat231@gmail.com</span>
+            </a>
+
+            <a href="tel:0634750856" class="contact-item" style="border-left: 3px solid #34a853;">
+                <span style="color: #34a853;">📞 063-475-0856</span>
+            </a>
+            
+            <a href="#" class="contact-item" style="border-left: 3px solid #06c755;">
+                <span style="color: #06c755;">🟢 Line Official</span>
+            </a>
+        </div>
     </div>
 
-    <div style="height: 80px;"></div>
+    <div style="height: 100px;"></div>
 
     <script>
         function updateDisplay() {
@@ -141,10 +175,11 @@
         updateDisplay();
         
         function logout() { 
-            localStorage.setItem('isAuth', 'false'); 
-            localStorage.removeItem('sessionUser');
-            // เปลี่ยนจาก auth.html เป็น index.html เพื่อความสมบูรณ์บน GitHub
-            window.location.href = 'index.html'; 
+            if(confirm('คุณต้องการออกจากระบบใช่หรือไม่?')) {
+                localStorage.setItem('isAuth', 'false'); 
+                localStorage.removeItem('sessionUser');
+                window.location.href = 'index.html'; 
+            }
         }
     </script>
 </body>

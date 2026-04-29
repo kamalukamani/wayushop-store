@@ -3,36 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ประวัติการซื้อ - GAMESTORE</title>
+    <title>ประวัติการซื้อ - WAYUSHOP</title>
     <link rel="stylesheet" href="b.css">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* สไตล์เพิ่มเติมเฉพาะหน้าประวัติ */
+        .history-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto; /* ทำให้ตารางไถซ้าย-ขวาได้บนมือถือ */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            color: #64748b;
+            font-weight: 500;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+        .code-box {
+            background: #eff6ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: #1e40af;
+            font-family: monospace;
+            font-weight: bold;
+            border: 1px solid #bfdbfe;
+            display: inline-block;
+            word-break: break-all;
+        }
+        
+        @media (max-width: 600px) {
+            .top-bar .container { flex-direction: row; font-size: 0.8rem; }
+            h2 { font-size: 1.4rem; }
+            th, td { padding: 10px; font-size: 0.85rem; }
+        }
+    </style>
 </head>
 <body>
     <div class="top-bar">
         <div class="container flex-between">
-            <span>👤 ผู้ใช้: <strong id="display-user">...</strong> | 💰 เครดิต: <strong id="history-credit" style="color: #ffeb3b;">0.00</strong> ฿</span>
-            <a href="a.html" style="color: white; text-decoration: none;">🏠 กลับหน้าหลัก</a>
+            <span>👤 <strong id="display-user">...</strong> | 💰 <strong id="history-credit" style="color: #ffeb3b;">0.00</strong> ฿</span>
+            <a href="a.html" style="color: white; text-decoration: none; font-weight: 500;">🏠 กลับหน้าหลัก</a>
         </div>
     </div>
 
-    <div class="container" style="margin-top: 30px;">
-        <h2 style="text-align: center; margin-bottom: 25px;">📜 ประวัติการสั่งซื้อของคุณ</h2>
-        
-        <div class="p-card" style="padding: 20px; overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
-                <thead>
-                    <tr style="border-bottom: 2px solid #eee; text-align: left; background-color: #f9fafb;">
-                        <th style="padding: 15px;">วันที่/เวลา</th>
-                        <th>สินค้า</th>
-                        <th>ราคา</th>
-                        <th style="color: #2563eb;">ไอดี / รหัสที่ได้รับ</th>
-                    </tr>
-                </thead>
-                <tbody id="history-table-body">
-                    </tbody>
-            </table>
+    <div class="container">
+        <div class="history-container">
+            <h2 style="text-align: center; margin-bottom: 25px;">📜 ประวัติการสั่งซื้อ</h2>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>วันที่/เวลา</th>
+                            <th>สินค้า</th>
+                            <th>ราคา</th>
+                            <th style="color: #2563eb;">ไอดี / รหัสที่ได้รับ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        </tbody>
+                </table>
+            </div>
 
-            <div id="no-history" style="display: none; text-align: center; padding: 40px; color: #888;">
+            <div id="no-history" style="display: none; text-align: center; padding: 40px; color: #94a3b8;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📦</div>
                 คุณยังไม่มีประวัติการซื้อสินค้า
             </div>
 
@@ -43,18 +96,19 @@
 
     <script>
         let currentPage = 1;
-        const rowsPerPage = 10; // จำกัดแสดงผล 10 รายการต่อหน้า
+        const rowsPerPage = 10;
 
         function loadHistory() {
             const user = localStorage.getItem('sessionUser');
-            if (!user) return;
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
 
-            // ดึงข้อมูลผู้ใช้และเครดิตมาแสดง
             const userData = JSON.parse(localStorage.getItem('user_' + user)) || { credits: 0 };
             document.getElementById('display-user').innerText = user;
             document.getElementById('history-credit').innerText = parseFloat(userData.credits).toFixed(2);
 
-            // ดึงประวัติทั้งหมดจาก LocalStorage
             const allHistory = JSON.parse(localStorage.getItem('history_' + user)) || [];
             const tableBody = document.getElementById('history-table-body');
             const noHistoryDiv = document.getElementById('no-history');
@@ -69,43 +123,41 @@
                 noHistoryDiv.style.display = 'none';
             }
 
-            // คำนวณ Index สำหรับตัดข้อมูลมาแสดงเฉพาะหน้าปัจจุบัน
+            // เรียงประวัติล่าสุดขึ้นก่อน (Newest First)
+            const sortedHistory = [...allHistory].reverse();
+
             const startIndex = (currentPage - 1) * rowsPerPage;
             const endIndex = startIndex + rowsPerPage;
-            const paginatedItems = allHistory.slice(startIndex, endIndex);
+            const paginatedItems = sortedHistory.slice(startIndex, endIndex);
 
-            // แสดงรายการในตาราง
             tableBody.innerHTML = paginatedItems.map(item => `
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 15px; font-size: 0.9rem; color: #666;">${item.date}</td>
-                    <td style="font-weight: 500;">${item.item}</td>
-                    <td>${item.price} ฿</td>
+                <tr>
+                    <td style="color: #64748b; font-size: 0.85rem;">${item.date}</td>
+                    <td style="font-weight: 500; color: #1e293b;">${item.item}</td>
+                    <td style="font-weight: bold; color: #2563eb;">${item.price} ฿</td>
                     <td>
-                        <div style="background: #eff6ff; padding: 8px 12px; border-radius: 6px; color: #1e40af; font-family: monospace; font-weight: bold; border: 1px solid #bfdbfe; display: inline-block;">
-                            ${item.code}
-                        </div>
+                        <div class="code-box">${item.code}</div>
                     </td>
                 </tr>
             `).join('');
 
-            // สร้างปุ่มเลขหน้า
             renderPagination(allHistory.length);
         }
 
         function renderPagination(totalItems) {
             const totalPages = Math.ceil(totalItems / rowsPerPage);
             const container = document.getElementById('pagination-controls');
-            let html = '';
+            if (totalPages <= 1) { container.innerHTML = ''; return; }
 
+            let html = '';
             for (let i = 1; i <= totalPages; i++) {
-                // เน้นสีปุ่มหน้าปัจจุบัน
                 const activeStyle = (i === currentPage) 
                     ? 'background: #2563eb; color: white; border-color: #2563eb;' 
-                    : 'background: white; color: #333; border: 1px solid #ddd;';
+                    : 'background: white; color: #64748b; border: 1px solid #e2e8f0;';
                 
                 html += `
                     <button onclick="changePage(${i})" 
-                            style="padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: 0.2s; font-family: 'Kanit'; font-weight: 500; ${activeStyle}">
+                            style="padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-family: 'Kanit'; font-weight: 500; ${activeStyle}">
                         ${i}
                     </button>`;
             }
@@ -115,10 +167,9 @@
         function changePage(page) {
             currentPage = page;
             loadHistory();
-            window.scrollTo({ top: 0, behavior: 'smooth' }); // เลื่อนขึ้นบนเมื่อเปลี่ยนหน้า
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // เริ่มทำงานครั้งแรกเมื่อโหลดหน้า
         loadHistory();
     </script>
 </body>

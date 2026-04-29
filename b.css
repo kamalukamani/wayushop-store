@@ -1,132 +1,69 @@
 @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap');
 
+/* --- Reset & Base Styles --- */
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
-body { background-color: #f1f5f9; color: #1e293b; }
+body { background-color: #f1f5f9; color: #1e293b; line-height: 1.6; }
 .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .flex-between { display: flex; justify-content: space-between; align-items: center; }
 
-/* Auth UI */
-.auth-body { background: #0f172a; height: 100vh; display: flex; align-items: center; justify-content: center; }
-.auth-card { background: white; padding: 40px; border-radius: 20px; width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+/* --- Auth UI --- */
+.auth-body { background: #0f172a; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-card { background: white; padding: 40px; border-radius: 20px; width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
 .logo-center { font-size: 30px; font-weight: bold; color: #2563eb; margin-bottom: 25px; }
 .logo-center span { color: #333; }
 .input-group { text-align: left; margin-bottom: 15px; }
 .input-group label { display: block; font-size: 14px; color: #64748b; margin-bottom: 5px; }
-.input-group input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; outline: none; }
-.btn-auth { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 500; }
+.input-group input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; outline: none; font-size: 16px; }
+.btn-auth { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 500; transition: 0.3s; }
+.btn-auth:hover { background: #1d4ed8; }
 
-/* Navbar & Active State */
+/* --- Navbar & Navigation --- */
 .top-bar { background: #1e293b; color: white; padding: 10px 0; font-size: 14px; }
-.logout-link { color: #f87171; text-decoration: none; font-weight: bold; }
-.navbar { background: white; padding: 15px 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-.logo { font-size: 26px; font-weight: bold; color: #2563eb; }
-.nav-links { list-style: none; display: flex; gap: 10px; }
-.nav-links a { text-decoration: none; color: #475569; padding: 10px 20px; border-radius: 50px; transition: 0.3s; }
+.navbar { background: white; padding: 15px 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 900; }
+.logo { font-size: 26px; font-weight: bold; color: #2563eb; text-decoration: none; }
+.nav-links { list-style: none; display: flex; gap: 5px; }
+.nav-links a { text-decoration: none; color: #475569; padding: 8px 15px; border-radius: 50px; transition: 0.3s; font-size: 0.95rem; }
 .nav-links a:hover, .nav-links a.active { background: #2563eb; color: white; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
 
-/* Hero & Content */
-.hero { background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); border-radius: 20px; padding: 60px; color: white; text-align: center; margin-top: 30px; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
-.p-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
-.p-card:hover { transform: translateY(-5px); }
-.p-img { height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; font-weight: bold; }
-.roblox { background: #1a202c; } .rov { background: #1e3a8a; }
-.p-info { padding: 20px; text-align: center; }
+/* --- Hero & Products --- */
+.hero { background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); border-radius: 20px; padding: 40px 20px; color: white; text-align: center; margin-top: 20px; }
+.hero h1 { font-size: 2rem; margin-bottom: 10px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; padding-bottom: 40px; }
+.p-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; }
+.p-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.p-img { height: 180px; overflow: hidden; }
+.p-info { padding: 20px; text-align: center; flex-grow: 1; }
 .p-price { font-size: 24px; color: #2563eb; font-weight: bold; margin: 10px 0; }
-.btn-buy { width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; }
+.btn-buy { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.3s; }
+.btn-buy:hover { background: #1d4ed8; }
 
-/* Topup Page UI */
-.topup-header { text-align: center; margin: 40px 0; }
-.topup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-.t-card { background: white; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-.t-input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin: 15px 0; }
-.btn-wallet { background: #f59e0b; width: 100%; padding: 12px; color: white; border: none; border-radius: 10px; cursor: pointer; }
-.qr-box { width: 150px; height: 150px; background: #f8fafc; border: 2px dashed #cbd5e1; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
-/* --- ส่วนเพิ่มเติมสำหรับจัดการรูปภาพหน้าเติมเงิน --- */
+/* --- Topup Page --- */
+.topup-header { text-align: center; margin: 30px 0; }
+.topup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
+.t-card { background: white; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.t-icon img { height: 60px; width: auto; margin-bottom: 15px; object-fit: contain; }
+.qr-container { background: #ffffff; padding: 15px; border: 2px dashed #e2e8f0; border-radius: 15px; display: inline-block; margin: 15px 0; }
+.qr-image { width: 200px; max-width: 100%; height: auto; border-radius: 10px; }
+.t-input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin: 15px 0; outline: none; }
+.btn-wallet { background: #f59e0b; width: 100%; padding: 12px; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+.btn-prompt { background-color: #1e293b; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; transition: 0.3s; width: 100%; }
+.btn-prompt:hover { background-color: #334155; }
 
-/* จัดขนาดโลโก้ TrueMoney */
-.t-icon img {
-    height: 60px; /* ปรับความสูงโลโก้ */
-    width: auto;
-    margin-bottom: 15px;
-    object-fit: contain;
+/* --- Footer Contact --- */
+.contact-footer { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-top: 1px solid #e2e8f0; padding: 12px 0; box-shadow: 0 -4px 15px rgba(0,0,0,0.05); z-index: 1000; display: flex; justify-content: center; align-items: center; gap: 15px; }
+.contact-item { display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.85rem; padding: 5px 12px; border-radius: 8px; transition: 0.3s; color: inherit; }
+.contact-item:hover { background: #f1f5f9; transform: translateY(-2px); }
+
+/* --- Mobile Responsive (ปรับแต่งเพื่อมือถือ) --- */
+@media (max-width: 768px) {
+    .container { padding: 0 15px; }
+    .flex-between { flex-direction: column; text-align: center; gap: 10px; }
+    .navbar { padding: 10px 0; }
+    .nav-links { padding: 5px 0; flex-wrap: wrap; justify-content: center; }
+    .nav-links a { padding: 6px 12px; font-size: 0.85rem; }
+    .hero { padding: 30px 15px; margin-top: 15px; }
+    .hero h1 { font-size: 1.5rem; }
+    .product-grid { grid-template-columns: 1fr; }
+    .contact-item span { display: none; } /* ซ่อนข้อความในมือถือ */
+    .contact-footer { gap: 20px; }
 }
-
-/* จัดกรอบสีขาวให้ QR Code ดูเด่นขึ้น */
-.qr-container {
-    background: #ffffff;
-    padding: 15px;
-    border: 2px dashed #e2e8f0; /* เส้นประล้อมรอบ */
-    border-radius: 15px;
-    display: inline-block;
-    margin: 15px 0;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-}
-
-/* จัดขนาดรูป QR Code */
-.qr-image {
-    width: 200px; /* ขนาดความกว้างของ QR Code */
-    height: auto;
-    display: block;
-    border-radius: 10px;
-}
-
-/* ปรับปุ่มแจ้งโอนให้ดูดีขึ้น */
-.btn-prompt {
-    background-color: #1e293b;
-    color: white;
-    border: none;
-    padding: 10px 25px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.btn-prompt:hover {
-    background-color: #334155;
-}
-    .contact-footer {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.95); /* ขาวแบบโปร่งแสงนิดๆ */
-        backdrop-filter: blur(10px); /* เอฟเฟกต์กระจกฝ้า */
-        border-top: 1px solid #e2e8f0;
-        padding: 12px 0;
-        box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
-        z-index: 1000; /* ให้อยู่บนสุดเสมอ */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        text-decoration: none;
-        font-family: 'Kanit', sans-serif;
-        font-size: 0.9rem;
-        transition: 0.3s;
-        padding: 5px 15px;
-        border-radius: 8px;
-    }
-
-    .contact-item:hover {
-        background: #f1f5f9;
-        transform: translateY(-2px);
-    }
-
-    /* ปรับแต่งให้รองรับมือถือ */
-    @media (max-width: 600px) {
-        .contact-footer {
-            gap: 10px;
-            padding: 10px 5px;
-        }
-        .contact-item span {
-            display: none; /* ซ่อนตัวหนังสือในมือถือ เหลือแค่ไอคอนหรืออิโมจิ */
-        }
-    }

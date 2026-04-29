@@ -3,62 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เข้าสู่ระบบ - GAMESTORE</title>
+    <title>เข้าสู่ระบบ - WAYUSHOP</title>
     <link rel="stylesheet" href="b.css">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        .auth-container { max-width: 400px; margin: 100px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
-        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
-        .btn-auth { width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
-        .toggle-link { margin-top: 15px; cursor: pointer; color: #2563eb; display: block; }
+        /* ตกแต่งเพิ่มเติมเฉพาะหน้า Login/Register */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a; /* พื้นหลังสีเข้มตามสไตล์เว็บเกม */
+            padding: 20px;
+        }
+        .auth-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .auth-card h2 {
+            margin-bottom: 25px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-auth:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .toggle-link {
+            margin-top: 20px;
+            display: block;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .logo-text span { color: #1e293b; }
     </style>
 </head>
-<body>
+<body class="auth-wrapper">
 
-    <div class="auth-container" id="login-form">
+    <div class="auth-card" id="login-form">
+        <span class="logo-text">WAYU<span>SHOP</span></span>
         <h2>เข้าสู่ระบบ</h2>
-        <input type="text" id="login_user" placeholder="ชื่อผู้ใช้งาน">
-        <input type="password" id="login_pass" placeholder="รหัสผ่าน">
-        <button class="btn-auth" onclick="handleLogin()">เข้าสู่ระบบ</button>
-        <span class="toggle-link" onclick="toggleForm('register-form', 'login-form')">ยังไม่มีบัญชี? สมัครสมาชิก</span>
+        <div class="input-group">
+            <label>ชื่อผู้ใช้งาน</label>
+            <input type="text" id="login_user" placeholder="กรอกชื่อผู้ใช้งาน">
+        </div>
+        <div class="input-group">
+            <label>รหัสผ่าน</label>
+            <input type="password" id="login_pass" placeholder="กรอกรหัสผ่าน">
+        </div>
+        <button class="btn-auth" onclick="handleLogin()">เข้าสู่ระบบ 🚀</button>
+        <span class="toggle-link" onclick="toggleForm('register-form', 'login-form')">ยังไม่มีบัญชี? สมัครสมาชิกที่นี่</span>
     </div>
 
-    <div class="auth-container" id="register-form" style="display: none;">
+    <div class="auth-card" id="register-form" style="display: none;">
+        <span class="logo-text">WAYU<span>SHOP</span></span>
         <h2>สมัครสมาชิก</h2>
-        <input type="text" id="reg_user" placeholder="ชื่อผู้ใช้งาน">
-        <input type="password" id="reg_pass" placeholder="รหัสผ่าน">
-        <input type="password" id="reg_confirm" placeholder="ยืนยันรหัสผ่านอีกครั้ง">
-        <button class="btn-auth" onclick="handleRegister()" style="background: #10b981;">สร้างบัญชี</button>
-        <span class="toggle-link" onclick="toggleForm('login-form', 'register-form')">มีบัญชีอยู่แล้ว? เข้าสู่ระบบ</span>
+        <div class="input-group">
+            <label>ชื่อผู้ใช้งาน</label>
+            <input type="text" id="reg_user" placeholder="ตั้งชื่อผู้ใช้งาน">
+        </div>
+        <div class="input-group">
+            <label>รหัสผ่าน</label>
+            <input type="password" id="reg_pass" placeholder="ตั้งรหัสผ่าน">
+        </div>
+        <div class="input-group">
+            <label>ยืนยันรหัสผ่าน</label>
+            <input type="password" id="reg_confirm" placeholder="ยืนยันรหัสผ่านอีกครั้ง">
+        </div>
+        <button class="btn-auth" onclick="handleRegister()" style="background: #10b981;">สร้างบัญชีใหม่ ✨</button>
+        <span class="toggle-link" onclick="toggleForm('login-form', 'register-form')">มีบัญชีอยู่แล้ว? กลับหน้าเข้าสู่ระบบ</span>
     </div>
 
     <script>
+        // ฟังก์ชันสลับหน้า Login / Register
         function toggleForm(showId, hideId) {
             document.getElementById(showId).style.display = 'block';
             document.getElementById(hideId).style.display = 'none';
         }
 
+        // ระบบสมัครสมาชิก (เก็บข้อมูลใน LocalStorage)
         function handleRegister() {
             const user = document.getElementById('reg_user').value.trim();
             const pass = document.getElementById('reg_pass').value;
             const confirm = document.getElementById('reg_confirm').value;
 
-            if (!user || !pass || !confirm) return alert("กรุณากรอกข้อมูลให้ครบ");
+            if (!user || !pass || !confirm) return alert("กรุณากรอกข้อมูลให้ครบทุกช่อง");
             if (pass !== confirm) return alert("รหัสผ่านไม่ตรงกัน!");
 
-            // ตรวจสอบว่ามีชื่อผู้ใช้นี้อยู่แล้วหรือไม่ เพื่อป้องกันการสมัครซ้ำและเครดิตหาย
+            // กันการสมัครชื่อซ้ำ
             if (localStorage.getItem('user_' + user)) {
-                return alert("ชื่อผู้ใช้งานนี้มีอยู่ในระบบแล้ว! กรุณาใช้ชื่ออื่นหรือเข้าสู่ระบบ");
+                return alert("ชื่อผู้ใช้งานนี้ถูกใช้ไปแล้ว");
             }
 
-            // บันทึกข้อมูลลง LocalStorage เฉพาะเมื่อเป็นชื่อใหม่เท่านั้น
             const userData = { username: user, password: pass, credits: 0.00 };
             localStorage.setItem('user_' + user, JSON.stringify(userData));
             
-            alert("สมัครสมาชิกสำเร็จ!");
+            alert("สมัครสมาชิกสำเร็จ! เข้าสู่ระบบได้เลย");
             toggleForm('login-form', 'register-form');
         }
 
+        // ระบบเข้าสู่ระบบ
         function handleLogin() {
             const user = document.getElementById('login_user').value.trim();
             const pass = document.getElementById('login_pass').value;
@@ -67,7 +160,7 @@
             if (storedData) {
                 const userData = JSON.parse(storedData);
                 if (userData.password === pass) {
-                    // ระบบจดจำผู้ใช้ผ่าน LocalStorage
+                    // เซ็ตค่า Session จำลอง
                     localStorage.setItem('isAuth', 'true');
                     localStorage.setItem('sessionUser', user);
                     window.location.href = 'a.html';
@@ -75,7 +168,7 @@
                     alert("รหัสผ่านไม่ถูกต้อง");
                 }
             } else {
-                alert("ไม่พบชื่อผู้ใช้งานนี้");
+                alert("ไม่พบชื่อผู้ใช้งานนี้ในระบบ");
             }
         }
     </script>
